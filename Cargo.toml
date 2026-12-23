@@ -1,6 +1,6 @@
 [package]
 name = "polars-view"
-version = "0.55.6"
+version = "0.55.7"
 edition = "2024"
 repository = "https://github.com/claudiofsr/polars-view"
 documentation = "https://docs.rs/polars-view"
@@ -10,13 +10,7 @@ authors = [
 ]
 rust-version = "1.97"
 description = "A fast and interactive viewer for CSV, Json and Parquet data."
-keywords = [
-    "csv",
-    "json",
-    "parquet",
-    "polars",
-    "view",
-]
+keywords = ["csv", "json", "parquet", "polars", "view"]
 
 [dependencies]
 # Main application dependencies
@@ -24,9 +18,9 @@ clap = { version = "4.6", features = ["color", "derive"] }
 eframe = { version = "0.38", features = ["persistence"] }
 egui_extras = { version = "0.38", features = ["serde"] }
 regex = "1.13"
-rfd = { version ="0.18", features = ["file-handle-inner"] }
+rfd = { version = "0.18", features = ["file-handle-inner"] }
 thiserror = "2.0"
-tokio = { version = "1.54", features = ["full", "macros"] }
+tokio = { version = "1.55", features = ["full", "macros"] }
 tracing = "0.1"
 tracing-subscriber = "0.3"
 
@@ -43,22 +37,22 @@ features = [
 [dependencies.polars]
 version = "0.55.2"
 features = [
-    "lazy",          # Lazy API
-    "csv",           # Read CSV format
-    "json",          # Read Json format
-    "parquet",       # Read Apache Parquet format
+    "lazy",              # Lazy API
+    "csv",               # Read CSV format
+    "json",              # Read Json format
+    "parquet",           # Read Apache Parquet format
     "sql",
     "serde",
-    "regex",         # Efficient matching against multiple patterns
-    "dtype-array",   # ListChunked
+    "regex",             # Efficient matching against multiple patterns
+    "dtype-array",       # ListChunked
     "dtype-categorical",
-    # "dtype-decimal",    
-    "dtype-struct",  # Keep the original column root name
-    "round_series",  # Round underlying float types of Series
-    "strings",       # Extra string utilities for Utf8Chunked
+    # "dtype-decimal",
+    "dtype-struct",    # Keep the original column root name
+    "round_series",    # Round underlying float types of Series
+    "strings",         # Extra string utilities for Utf8Chunked
     "string_encoding",
-    "temporal",      # Automatically try to parse dates/datetimes and time.
-    "streaming", # Be able to process datasets that are larger than RAM.
+    "temporal",        # Automatically try to parse dates/datetimes and time.
+    "streaming",       # Be able to process datasets that are larger than RAM.
 ]
 
 [dev-dependencies]
@@ -69,7 +63,7 @@ tempfile = "3.27"
 default = ["format-simple"]
 
 # Use simple or special format
-format-simple =  [] # mod decimal_and_layout_v1: fn get_decimal_and_layout()
+format-simple = []  # mod decimal_and_layout_v1: fn get_decimal_and_layout()
 format-special = [] # mod decimal_and_layout_v2: fn get_decimal_and_layout()
 
 # cargo run --features format-special
@@ -77,14 +71,14 @@ format-special = [] # mod decimal_and_layout_v2: fn get_decimal_and_layout()
 
 [profile.release]
 # https://doc.rust-lang.org/cargo/reference/profiles.html
-debug = false           # No debug info at all.
-strip = "symbols"       # Strip symbols from a binary.
-opt-level = 3           # All optimizations.
-overflow-checks = true  # Panic will occur on overflow.
-lto = true              # Enable link time optimization.
-codegen-units = 1       # Use a single codegen for size optimization.
-panic = "abort"         # Remove traceback information.
-incremental = true      # Save information to disk, improving re-compile times.
+debug = false          # No debug info at all.
+strip = "symbols"      # Strip symbols from a binary.
+opt-level = 3          # All optimizations.
+overflow-checks = true # Panic will occur on overflow.
+lto = true             # Enable link time optimization.
+codegen-units = 1      # Use a single codegen for size optimization.
+panic = "abort"        # Remove traceback information.
+incremental = true     # Save information to disk, improving re-compile times.
 
 [profile.dev]
 opt-level = 1
